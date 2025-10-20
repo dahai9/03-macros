@@ -1,0 +1,76 @@
+# 依赖图 (graph) 部分，用于配置哪些目标、排除、特性等
+[graph]
+targets = [
+  "x86_64-unknown-linux-gnu",
+  # 或者对象形式：
+  # { triple = "wasm32-unknown-unknown" },
+]
+exclude = []            # 排除某些 crate 或版本，例如 ["foo@0.1.0"]
+all-features = false     # 是否在 graph 中启用所有特性
+no-default-features = false
+features = []            # 手动指定特性
+exclude-dev = false      # 是否排除 dev-dependencies
+
+[advisories]
+db-path = "~/.cargo/advisory-db"
+db-urls = ["https://github.com/rustsec/advisory-db"]
+
+# 新版本中，这两个字段默认内置，通常不需要显式配置：
+# vulnerability = "deny"
+# notice = "warn"
+
+# 但 unmaintained 选项在新版本中又被部分恢复支持（在 0.18 开始）:contentReference[oaicite:4]{index=4}
+# 如果你希望仅对 workspace 直接依赖检查 unmaintained，可写成：
+unmaintained = "workspace"
+yanked = "warn"
+
+ignore = [
+  # "RUSTSEC-XXXX-YYYY",
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+highlight = "all"
+
+allow = []
+deny = []
+
+skip = []
+skip-tree = []
+
+[sources]
+unknown-registry = "warn"
+unknown-git = "warn"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []
+
+[sources.allow-org]
+github = []
+gitlab = []
+bitbucket = []
+
+[licenses]
+# 在新版中，不再有 “unlicensed” 字段，许可证不可识别的 crate 会被作为错误处理
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "MPL-2.0",
+  "ISC",
+  "Unicode-DFS-2016",
+  "CC0-1.0",
+]
+
+confidence-threshold = 0.8
+
+[[licenses.exceptions]]
+# 单个例外例子
+name = "some-crate"
+allow = ["Zlib"]
+version = "*"
+
+[licenses.private]
+ignore = true
+registries = []
